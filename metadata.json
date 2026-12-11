@@ -1,0 +1,6 @@
+{
+  "name": "SantéQuest — Simulation Clinique",
+  "description": "Jeu vidéo éducatif de simulation clinique, officinale et d'urgence pour les étudiants en sciences de la santé d'Afrique francophone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

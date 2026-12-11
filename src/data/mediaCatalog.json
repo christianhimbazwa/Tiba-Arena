@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "sourceSystem": "unified_media_catalog_v1",
+    "mediaFolder": "/media",
+    "ethicsAndConsent": {
+      "consentRequired": "AUTORISATION ÉCRITE SIGNÉE REQUISE pour chaque personne filmée (et accord parental écrit pour tout mineur). Aucun vrai patient, aucune célébrité, aucune image sans consentement.",
+      "editorialNote": "Personnages et situations pédagogiques uniquement, sans ressemblance voulue avec une personne réelle."
+    }
+  },
+  "environments": {
+    "officine": {
+      "label": "Officine",
+      "posterImage": "/src/assets/images/scene_officine_reelle_1796956674708.jpg",
+      "videoWebm": "/media/env_officine.webm",
+      "isAiGenerated": true
+    },
+    "dispensaire": {
+      "label": "Dispensaire",
+      "posterImage": "/src/assets/images/hero_sante_clinique_1796951444466.jpg",
+      "videoWebm": "/media/env_dispensaire.webm",
+      "isAiGenerated": true
+    },
+    "consultation": {
+      "label": "Consultation",
+      "posterImage": "/src/assets/images/scene_consultation_reelle_1796956675104.jpg",
+      "videoWebm": "/media/env_consultation.webm",
+      "isAiGenerated": true
+    },
+    "marche": {
+      "label": "Marché",
+      "posterImage": "/src/assets/images/scene_marche_ambulance_1796956675931.jpg",
+      "videoWebm": "/media/env_marche.webm",
+      "isAiGenerated": true
+    },
+    "ambulance": {
+      "label": "Ambulance",
+      "posterImage": "/src/assets/images/scene_marche_ambulance_1796956675931.jpg",
+      "videoWebm": "/media/env_ambulance.webm",
+      "isAiGenerated": true
+    }
+  },
+  "characters": {
+    "player_femme": {
+      "label": "Soignante",
+      "posterImage": "/src/assets/images/acteur_etudiante_soin_1796956675983.jpg",
+      "videoWebm": "/media/player_femme_idle.webm",
+      "isAiGenerated": true
+    },
+    "player_homme": {
+      "label": "Soignant",
+      "posterImage": "/src/assets/images/acteur_pharmacien_soin_1796956676119.jpg",
+      "videoWebm": "/media/player_homme_idle.webm",
+      "isAiGenerated": true
+    },
+    "tutor": {
+      "label": "Tutrice expérimentée",
+      "posterImage": "/src/assets/images/patient_femme_adulte_1796951443742.jpg",
+      "videoWebm": "/media/tutor_encourage.webm",
+      "isAiGenerated": true
+    },
+    "patient_enfant_mere": {
+      "label": "Mère et enfant",
+      "posterImage": "/src/assets/images/patient_enfant_mere_1796951445245.jpg",
+      "videoWebm": "/media/patient_enfant_mere.webm",
+      "isAiGenerated": true
+    },
+    "patient_femme_enceinte": {
+      "label": "Femme enceinte",
+      "posterImage": "/src/assets/images/acteur_femme_enceinte_1796956674624.jpg",
+      "videoWebm": "/media/patient_enceinte.webm",
+      "isAiGenerated": true
+    },
+    "patient_aine": {
+      "label": "Personne âgée",
+      "posterImage": "/src/assets/images/patient_aine_1796951445078.jpg",
+      "videoWebm": "/media/patient_aine.webm",
+      "isAiGenerated": true
+    },
+    "patient_homme": {
+      "label": "Patient adulte",
+      "posterImage": "/src/assets/images/patient_homme_adulte_1796951444388.jpg",
+      "videoWebm": "/media/patient_homme.webm",
+      "isAiGenerated": true
+    },
+    "patient_femme": {
+      "label": "Patiente / Étudiante",
+      "posterImage": "/src/assets/images/acteur_etudiante_soin_1796956675983.jpg",
+      "videoWebm": "/media/patient_femme.webm",
+      "isAiGenerated": true
+    }
+  },
+  "actions": {
+    "walk": {
+      "shortLabel": "Marche vers le patient.",
+      "videoWebm": "/media/action_walk.webm",
+      "posterImage": "/src/assets/images/acteur_etudiante_soin_1796956675983.jpg",
+      "loop": true
+    },
+    "run": {
+      "shortLabel": "Course rapide en cours.",
+      "videoWebm": "/media/action_run.webm",
+      "posterImage": "/src/assets/images/acteur_pharmacien_soin_1796956676119.jpg",
+      "loop": true
+    },
+    "crouch": {
+      "shortLabel": "Ramasse le matériel au sol.",
+      "videoWebm": "/media/action_crouch.webm",
+      "posterImage": "/src/assets/images/scene_officine_reelle_1796956674708.jpg",
+      "loop": false
+    },
+    "handwash": {
+      "shortLabel": "Lavage des mains avant soin.",
+      "videoWebm": "/media/action_handwash.webm",
+      "posterImage": "/src/assets/images/patient_femme_adulte_1796951443742.jpg",
+      "loop": false
+    },
+    "vitals": {
+      "shortLabel": "Prend température et tension.",
+      "videoWebm": "/media/action_vitals.webm",
+      "posterImage": "/src/assets/images/scene_consultation_reelle_1796956675104.jpg",
+      "loop": false
+    },
+    "pill": {
+      "shortLabel": "Donne comprimé avec de l’eau.",
+      "videoWebm": "/media/action_pill.webm",
+      "posterImage": "/src/assets/images/scene_officine_reelle_1796956674708.jpg",
+      "loop": false
+    },
+    "ors_drink": {
+      "shortLabel": "Fait boire la solution SRO.",
+      "videoWebm": "/media/action_ors_drink.webm",
+      "posterImage": "/src/assets/images/patient_enfant_mere_1796951445245.jpg",
+      "loop": false
+    },
+    "injection": {
+      "shortLabel": "Fait l’injection avec précaution.",
+      "videoWebm": "/media/action_injection.webm",
+      "posterImage": "/src/assets/images/scene_consultation_reelle_1796956675104.jpg",
+      "loop": false
+    },
+    "bandage": {
+      "shortLabel": "Pose un pansement propre.",
+      "videoWebm": "/media/action_bandage.webm",
+      "posterImage": "/src/assets/images/hero_sante_clinique_1796951444466.jpg",
+      "loop": false
+    },
+    "mosquito_net": {
+      "shortLabel": "Installe la moustiquaire imprégnée.",
+      "videoWebm": "/media/action_mosquito_net.webm",
+      "posterImage": "/src/assets/images/patient_enfant_mere_1796951445245.jpg",
+      "loop": false
+    },
+    "carry": {
+      "shortLabel": "Aide et porte le patient.",
+      "videoWebm": "/media/action_carry.webm",
+      "posterImage": "/src/assets/images/patient_homme_adulte_1796951444388.jpg",
+      "loop": false
+    },
+    "ambulance": {
+      "shortLabel": "Conduit le patient vers l’hôpital.",
+      "videoWebm": "/media/action_ambulance.webm",
+      "posterImage": "/src/assets/images/scene_marche_ambulance_1796956675931.jpg",
+      "loop": false
+    },
+    "complaint_cough": {
+      "shortLabel": "Tousse en tenant sa poitrine.",
+      "videoWebm": "/media/patient_cough.webm",
+      "posterImage": "/src/assets/images/patient_aine_1796951445078.jpg",
+      "loop": true
+    },
+    "complaint_fever": {
+      "shortLabel": "Tremble de fièvre.",
+      "videoWebm": "/media/patient_fever.webm",
+      "posterImage": "/src/assets/images/patient_homme_adulte_1796951444388.jpg",
+      "loop": true
+    },
+    "complaint_stagger": {
+      "shortLabel": "Titube, déshydraté.",
+      "videoWebm": "/media/patient_stagger.webm",
+      "posterImage": "/src/assets/images/patient_enfant_mere_1796951445245.jpg",
+      "loop": true
+    },
+    "healed_smile": {
+      "shortLabel": "Se redresse, sourit et remercie.",
+      "videoWebm": "/media/patient_healed_smile.webm",
+      "posterImage": "/src/assets/images/acteur_femme_enceinte_1796956674624.jpg",
+      "loop": false
+    }
+  }
+}

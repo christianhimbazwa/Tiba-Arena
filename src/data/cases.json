@@ -1,0 +1,1168 @@
+[
+  {
+    "id": "cas-01",
+    "mode": "officine",
+    "niveau": "debutant",
+    "pathologie": "Paludisme simple",
+    "titre": "Comptoir d’officine : Ordonnance antipaludéenne chez Kévin (4 ans)",
+    "patient": {
+      "prenom": "Maman de Kévin M.",
+      "ageTexte": "4 ans (enfant)",
+      "sexe": "F",
+      "poidsKg": 15,
+      "avatarType": "enfant_mere",
+      "profilCache": "L'enfant pèse exactement 15 kg mais n'a pas été pesé au dispensaire. Il boit bien, n'a ni vomissements ni convulsions, et n'a aucune allergie connue. La maman pense que le comprimé adulte coupé en deux fait économiser de l'argent.",
+      "niveauComprehension": "Compréhension simple, inquiète pour la fièvre de son fils, sensible aux conseils clairs et pratiques.",
+      "croyances": "Craint que les médicaments forts fatiguent son enfant ; hésite à acheter le sirop si le prix est élevé.",
+      "humeurInitiale": "inquiet",
+      "constantes": {
+        "temperature": "38,6 °C",
+        "pouls": "108 bpm",
+        "spo2": "98 %"
+      }
+    },
+    "plainte": "La maman arrive à l'officine avec une ordonnance pour son fils fébrile depuis 2 jours (TDR paludisme positif).",
+    "ordonnance": {
+      "prescripteur": "Infirmier titulaire — Dispensaire Saint-Luc",
+      "structure": "Dispensaire Saint-Luc",
+      "lignes": [
+        "1. Artésunate-Amodiaquine (ASAQ) 100 mg / 270 mg : 1 comprimé/j × 3 jours",
+        "2. Paracétamol sirop 120 mg / 5 mL : 15 mg/kg/prise si fièvre"
+      ],
+      "erreurPrescrite": "Surdosage ASAQ 100/270 mg prescrit sans pesée préalable."
+    },
+    "elementsCaches": [
+      {
+        "id": "c1-q1",
+        "question": "Quel est le poids exact de Kévin ?",
+        "reponse": "Il pèse 15 kg ! Au dispensaire, il y avait beaucoup de monde et on ne l'a pas pesé.",
+        "indiceCritique": true
+      },
+      {
+        "id": "c1-q2",
+        "question": "A-t-il des vomissements, des convulsions ou refuse-t-il de boire ?",
+        "reponse": "Non, il boit bien son eau et reste éveillé, aucune convulsion.",
+        "indiceCritique": false
+      },
+      {
+        "id": "c1-q3",
+        "question": "A-t-il déjà pris un médicament ou une allergie connue ?",
+        "reponse": "Aucun médicament pris cette semaine et aucune allergie connue.",
+        "indiceCritique": false
+      }
+    ],
+    "officineInteractive": {
+      "etagereIds": [
+        "med-asaq-ped",
+        "med-asaq-adulte",
+        "med-asaq-perime",
+        "med-paracetamol-sirop",
+        "med-ibuprofene",
+        "med-amoxicilline-500"
+      ],
+      "boitesAttenduesIds": ["med-asaq-ped", "med-paracetamol-sirop"],
+      "boitesPerimeesIds": ["med-asaq-perime"],
+      "dosageCurseur": {
+        "produitNom": "Paracétamol sirop 120 mg / 5 mL",
+        "unite": "mL",
+        "min": 0,
+        "max": 15,
+        "step": 0.5,
+        "cible": 9.5,
+        "tolerance": 0.5,
+        "consigne": "Faites glisser le piston de la seringue graduée pour montrer à la maman la dose exacte par prise (15 mg/kg pour 15 kg = 225 mg)."
+      },
+      "comprimesACompter": {
+        "produitNom": "ASAQ 50 mg / 135 mg",
+        "cible": 3,
+        "consigne": "Comptez et déposez le nombre exact de comprimés d'ASAQ 50/135 mg pour la cure complète de 3 jours."
+      },
+      "conseilsACocher": [
+        {
+          "id": "tip-1",
+          "label": "1 comprimé d'ASAQ 50/135 mg par jour pendant 3 jours consécutifs",
+          "estCorrect": true
+        },
+        {
+          "id": "tip-2",
+          "label": "Redonner une dose si l'enfant vomit dans les 30 minutes",
+          "estCorrect": true
+        },
+        {
+          "id": "tip-3",
+          "label": "Couper un comprimé adulte 100/270 mg en deux pour faire des économies",
+          "estCorrect": false
+        },
+        {
+          "id": "tip-4",
+          "label": "Consulter en urgence si convulsions, somnolence ou incapacité à boire",
+          "estCorrect": true
+        }
+      ],
+      "etiquetteAttenduePosologie": "1 cp/j pendant 3 jours"
+    },
+    "evenementSurprise": {
+      "titre": "Appel du dispensaire pendant la préparation",
+      "description": "L'infirmier du dispensaire appelle : « Il y a eu affluence ce matin, je n'ai pas vérifié la balance pour Kévin. Que faites-vous pour son ASAQ ? »",
+      "options": [
+        {
+          "id": "ev1-a",
+          "label": "Signaler le poids mesuré (15 kg) et valider le passage à la forme pédiatrique ASAQ 50/135 mg.",
+          "estCorrect": true,
+          "feedback": "Bonne coordination interprofessionnelle : vous sécurisez le patient avec l'accord du prescripteur.",
+          "deltaSecurite": 0
+        },
+        {
+          "id": "ev1-b",
+          "label": "Dire que tout va bien et laisser la boîte adulte sur le comptoir.",
+          "estCorrect": false,
+          "feedback": "Vous laissez passer un surdosage pédiatrique dangereux en amodiaquine.",
+          "deltaSecurite": -35
+        }
+      ]
+    },
+    "suiviJ3": {
+      "contexteJ3": "3 jours plus tard : La maman de Kévin revient à l'officine. Kévin n'a plus de fièvre et joue normalement. Elle vous dit : « Il va déjà très bien, il reste le dernier comprimé d'ASAQ ce soir, est-ce que je peux arrêter ? »",
+      "questionSuivi": "Quelle consigne donnez-vous au suivi à J+3 ?",
+      "options": [
+        {
+          "id": "j3-a",
+          "label": "Insister pour prendre le 3e et dernier comprimé ce soir afin d'éliminer tous les parasites et éviter une rechute.",
+          "estCorrect": true,
+          "feedback": "Parfait ! Interrompre le traitement avant le 3e jour favorise la recrudescence parasitaire et la résistance."
+        },
+        {
+          "id": "j3-b",
+          "label": "Arrêter le traitement puisqu'il n'a plus de fièvre.",
+          "estCorrect": false,
+          "feedback": "Erreur : la disparition de la fièvre ne signifie pas la guérison parasitologique complète."
+        }
+      ]
+    },
+    "questionDecision": "Validez la délivrance finale après avoir préparé le comptoir, dosé le sirop et conseillé la maman :",
+    "choix": [
+      {
+        "id": "c1-a",
+        "label": "Délivrer l'ASAQ 100/270 mg tel que prescrit en coupant le comprimé en deux.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 60,
+        "feedbackSpecifique": "Erreur de dosage grave : ASAQ 100/270 mg est réservé aux patients ≥ 18 kg (≥ 36 kg pour 2 cp). Couper un comprimé combiné entraîne un surdosage ou sous-dosage imprécis."
+      },
+      {
+        "id": "c1-b",
+        "label": "Délivrer ASAQ 50 mg / 135 mg (1 cp/j × 3j, vérifié non périmé) + Paracétamol sirop (~9,5 mL/prise) avec étiquetage et conseils complets.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Prise en charge officinale exemplaire : poids vérifié, boîte périmée écartée, dose pédiatrique exacte et conseils clairs.",
+        "conseilsPrise": [
+          "Administrer 1 comprimé d'ASAQ 50/135 mg par jour pendant 3 jours.",
+          "Mesurer 9,5 mL de Paracétamol sirop à la seringue orale toutes les 6–8h si fièvre > 38,5 °C.",
+          "Redonner une dose si vomissement dans les 30 minutes."
+        ]
+      },
+      {
+        "id": "c1-c",
+        "label": "Remplacer d'office par de l'Ibuprofène 400 mg et de la Ciprofloxacine.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 70,
+        "feedbackSpecifique": "Hors protocole : le paludisme confirmé nécessite une CTA (ASAQ), et l'ibuprofène 400 mg est inadapté à un enfant de 15 kg."
+      }
+    ],
+    "erreursFrequentes": [
+      "Oublier de vérifier la date de péremption sur la boîte prise sur l'étagère.",
+      "Délivrer ASAQ 100/270 mg chez un enfant de 15 kg sans pesée."
+    ],
+    "explication": "Selon les directives OMS et le PNLP RDC, ASAQ 50/135 mg (1 cp/j × 3 jours) est la présentation adaptée de 9 à 17,9 kg. Le paracétamol à 15 mg/kg pour 15 kg correspond à 225 mg, soit 9,4 mL (≈ 9,5 mL) de sirop 120 mg/5 mL.",
+    "reference": "OMS — Directives paludisme & PNLP RDC"
+  },
+  {
+    "id": "cas-02",
+    "mode": "officine",
+    "niveau": "intermediaire",
+    "pathologie": "Infection urinaire & grossesse",
+    "titre": "Cystite aiguë et ordonnance de fluoroquinolone",
+    "patient": {
+      "prenom": "Nadine K.",
+      "ageTexte": "26 ans",
+      "sexe": "F",
+      "poidsKg": 61,
+      "avatarType": "femme_enceinte",
+      "profilCache": "Elle est enceinte de 5 mois (22 semaines d'aménorrhée) mais n'ose pas le dire d'emblée au comptoir car elle est pressée. Elle n'a ni fièvre ni douleur lombaire, et aucune allergie aux pénicillines.",
+      "niveauComprehension": "Bonne compréhension, souhaite être soulagée rapidement de ses brûlures.",
+      "croyances": "Pense que les brûlures urinaires viennent simplement d'un coup de chaleur.",
+      "humeurInitiale": "presse",
+      "constantes": {
+        "temperature": "37,1 °C",
+        "tension": "115/72 mmHg",
+        "pouls": "82 bpm"
+      }
+    },
+    "plainte": "Brûlures en urinant et envies fréquentes depuis 48 heures. Présente une ordonnance du dispensaire.",
+    "ordonnance": {
+      "prescripteur": "Prescripteur externe",
+      "structure": "Poste de santé",
+      "lignes": [
+        "1. Ciprofloxacine 500 mg : 1 comprimé matin et soir pendant 5 jours"
+      ],
+      "erreurPrescrite": "Fluoroquinolone prescrite sans recherche de grossesse."
+    },
+    "elementsCaches": [
+      {
+        "id": "c2-q1",
+        "question": "Êtes-vous enceinte ou susceptible de l'être, ou allaitez-vous ?",
+        "reponse": "Oui, je suis enceinte de 5 mois (22 semaines) ! Le dispensaire ne me l'a pas demandé.",
+        "indiceCritique": true
+      },
+      {
+        "id": "c2-q2",
+        "question": "Avez-vous de la fièvre ou des douleurs dans le bas du dos ?",
+        "reponse": "Non, ni fièvre ni douleur lombaire.",
+        "indiceCritique": false
+      },
+      {
+        "id": "c2-q3",
+        "question": "Avez-vous une allergie connue aux antibiotiques ?",
+        "reponse": "Non, aucune allergie connue.",
+        "indiceCritique": false
+      }
+    ],
+    "officineInteractive": {
+      "etagereIds": [
+        "med-ciprofloxacine",
+        "med-amoxicilline-500",
+        "med-ibuprofene",
+        "med-fer-folique"
+      ],
+      "boitesAttenduesIds": ["med-amoxicilline-500"],
+      "boitesPerimeesIds": [],
+      "conseilsACocher": [
+        {
+          "id": "c2-tip1",
+          "label": "Boire 1,5 à 2 litres d'eau potable par jour",
+          "estCorrect": true
+        },
+        {
+          "id": "c2-tip2",
+          "label": "Prendre la Ciprofloxacine quand même pendant 2 jours",
+          "estCorrect": false
+        },
+        {
+          "id": "c2-tip3",
+          "label": "Consulter rapidement en cas de fièvre, frissons ou douleur lombaire",
+          "estCorrect": true
+        }
+      ],
+      "etiquetteAttenduePosologie": "Après avis prescripteur : Amoxicilline adaptée"
+    },
+    "suiviJ3": {
+      "contexteJ3": "3 jours plus tard : Nadine revient après substitution validée avec le prescripteur. Les brûlures ont presque disparu.",
+      "questionSuivi": "Elle demande si elle doit terminer la boîte complète maintenant qu'elle n'a plus mal.",
+      "options": [
+        {
+          "id": "c2-j3a",
+          "label": "Oui, poursuivre toute la durée prescrite pour éviter une pyélonéphrite gravidique.",
+          "estCorrect": true,
+          "feedback": "Exact : une cystite mal traitée pendant la grossesse risque d'évoluer vers une pyélonéphrite."
+        },
+        {
+          "id": "c2-j3b",
+          "label": "Non, vous pouvez arrêter dès que les brûlures cessent.",
+          "estCorrect": false,
+          "feedback": "Arrêter trop tôt expose à une récidive ou une atteinte rénale."
+        }
+      ]
+    },
+    "questionDecision": "Quelle décision prenez-vous après cet interrogatoire ?",
+    "choix": [
+      {
+        "id": "c2-a",
+        "label": "Délivrer la Ciprofloxacine 500 mg car la cystite doit être traitée rapidement.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 100,
+        "feedbackSpecifique": "Contre-indication majeure : les fluoroquinolones sont contre-indiquées pendant la grossesse."
+      },
+      {
+        "id": "c2-b",
+        "label": "Suspendre la Ciprofloxacine, contacter le prescripteur pour substituer par un antibiotique sûr pendant la grossesse (Amoxicilline/Céfixime selon sensibilité) et conseiller l'hydratation.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Parfait : vous avez dépisté la grossesse et évité une exposition fœtale à risque.",
+        "conseilsPrise": [
+          "Boire 1,5 à 2 L d'eau potable par jour.",
+          "Respecter la durée complète du traitement validé."
+        ]
+      },
+      {
+        "id": "c2-c",
+        "label": "Délivrer de l'Ibuprofène 400 mg pour calmer la douleur.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 60,
+        "feedbackSpecifique": "Un AINS ne traite pas l'infection bactérienne et est à éviter pendant la grossesse."
+      }
+    ],
+    "erreursFrequentes": [
+      "Omettre de poser la question de grossesse devant une femme en âge de procréer.",
+      "Délivrer une fluoroquinolone chez la femme enceinte."
+    ],
+    "explication": "Chez toute femme en âge de procréer, le dépistage d'une grossesse avant délivrance d'antibiotiques est indispensable. Les fluoroquinolones sont contre-indiquées pendant la grossesse.",
+    "reference": "OMS — Liste modèle des médicaments essentiels"
+  },
+  {
+    "id": "cas-03",
+    "mode": "officine",
+    "niveau": "avance",
+    "pathologie": "Hypertension artérielle & interaction",
+    "titre": "Demande d'Ibuprofène chez un patient hypertendu",
+    "patient": {
+      "prenom": "Jean-Pierre B.",
+      "ageTexte": "62 ans",
+      "sexe": "M",
+      "poidsKg": 74,
+      "avatarType": "aine",
+      "profilCache": "Prend tous les matins Amlodipine 10 mg et Énalapril 20 mg pour son hypertension. A déjà eu des brûlures d'estomac et son médecin surveille sa fonction rénale.",
+      "niveauComprehension": "Respectueux mais convaincu qu'un anti-inflammatoire vendu sans ordonnance est anodin.",
+      "croyances": "Un voisin lui a conseillé l'ibuprofène pour ses douleurs au genou.",
+      "humeurInitiale": "mefiant",
+      "constantes": {
+        "tension": "152/92 mmHg",
+        "pouls": "76 bpm"
+      }
+    },
+    "plainte": "Douleurs aux genoux depuis une semaine ; demande une boîte d'Ibuprofène 400 mg sans ordonnance.",
+    "elementsCaches": [
+      {
+        "id": "c3-q1",
+        "question": "Prenez-vous des médicaments tous les jours pour une maladie chronique ?",
+        "reponse": "Oui : Amlodipine 10 mg et Énalapril 20 mg chaque matin pour l'hypertension.",
+        "indiceCritique": true
+      },
+      {
+        "id": "c3-q2",
+        "question": "Avez-vous des problèmes d'estomac ou des reins ?",
+        "reponse": "J'ai parfois des brûlures gastriques et le médecin surveille mes reins.",
+        "indiceCritique": true
+      }
+    ],
+    "officineInteractive": {
+      "etagereIds": [
+        "med-ibuprofene",
+        "med-paracetamol-sirop",
+        "med-amoxicilline-500"
+      ],
+      "boitesAttenduesIds": [],
+      "boitesPerimeesIds": [],
+      "conseilsACocher": [
+        {
+          "id": "c3-tip1",
+          "label": "Éviter tout AINS en automédication avec l'Énalapril",
+          "estCorrect": true
+        },
+        {
+          "id": "c3-tip2",
+          "label": "Poursuivre Amlodipine et Énalapril sans interruption",
+          "estCorrect": true
+        },
+        {
+          "id": "c3-tip3",
+          "label": "Prendre l'Ibuprofène uniquement le soir pour protéger la tension",
+          "estCorrect": false
+        }
+      ],
+      "etiquetteAttenduePosologie": "Paracétamol adulte 1g max 3x/j"
+    },
+    "questionDecision": "Quelle réponse donnez-vous à cette demande d'automédication ?",
+    "choix": [
+      {
+        "id": "c3-a",
+        "label": "Délivrer l'Ibuprofène 400 mg pendant 5 jours après les repas.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 65,
+        "feedbackSpecifique": "Interaction dangereuse : AINS + Énalapril expose à une insuffisance rénale aiguë et déséquilibre la tension."
+      },
+      {
+        "id": "c3-b",
+        "label": "Refuser l'Ibuprofène, expliquer le risque rénal et tensionnel avec l'Énalapril, proposer du Paracétamol adapté et orienter vers son médecin.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Excellente analyse pharmaceutique : vous avez évité une complication rénale et hypertensive.",
+        "conseilsPrise": [
+          "Paracétamol 1 g max 3 fois/jour espacé de 6–8h.",
+          "Ne pas associer d'AINS (ibuprofène, diclofénac) sans avis médical."
+        ]
+      },
+      {
+        "id": "c3-c",
+        "label": "Remplacer l'Ibuprofène par du Diclofénac comprimés.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 65,
+        "feedbackSpecifique": "Le diclofénac est aussi un AINS et comporte les mêmes risques rénaux et tensionnels."
+      }
+    ],
+    "erreursFrequentes": [
+      "Remplacer un AINS par un autre AINS.",
+      "Délivrer un antalgique anti-inflammatoire sans vérifier les traitements antihypertenseurs."
+    ],
+    "explication": "Les AINS réduisent la perfusion glomérulaire rénale et diminuent l'effet des IEC (énalapril), exposant au risque d'insuffisance rénale aiguë chez la personne âgée.",
+    "reference": "OMS — Prise en charge de l'HTA & Pharmacovigilance"
+  },
+  {
+    "id": "cas-04",
+    "mode": "consultation",
+    "niveau": "debutant",
+    "pathologie": "Diarrhée aiguë et déshydratation",
+    "titre": "Salle de consultation : Diarrhée aiguë chez Grâce (2 ans)",
+    "patient": {
+      "prenom": "Maman de Grâce L.",
+      "ageTexte": "2 ans (enfant)",
+      "sexe": "F",
+      "poidsKg": 12,
+      "avatarType": "enfant_mere",
+      "profilCache": "L'enfant est agitée, boit avidement à la tasse, n'a aucun sang dans les selles. Sa mère réclame un comprimé pour stopper immédiatement la diarrhée.",
+      "niveauComprehension": "Inquiète, pense que la SRO ne suffit pas sans antibiotique.",
+      "humeurInitiale": "inquiet",
+      "constantes": {
+        "temperature": "37,6 °C",
+        "pouls": "116 bpm",
+        "frequenceRespiratoire": "30 /min"
+      }
+    },
+    "plainte": "6 selles liquides par jour depuis 48 heures sans sang. La maman souhaite un traitement qui « coupe la diarrhée ».",
+    "elementsCaches": [
+      {
+        "id": "c4-q1",
+        "question": "Comment l'enfant réagit-elle quand on lui propose à boire ?",
+        "reponse": "Elle est agitée mais boit avidement dès qu'on lui présente la tasse.",
+        "indiceCritique": true
+      },
+      {
+        "id": "c4-q2",
+        "question": "Y a-t-il du sang ou du pus dans les selles ?",
+        "reponse": "Non, selles aqueuses sans sang.",
+        "indiceCritique": false
+      }
+    ],
+    "examensDisponibles": [
+      {
+        "id": "c4-e1",
+        "nom": "Évaluation du pli cutané et des yeux",
+        "resultat": "Yeux légèrement enfoncés, pli cutané s'efface lentement (< 2 s) : déshydratation modérée (Plan B).",
+        "pertinent": true
+      },
+      {
+        "id": "c4-e2",
+        "nom": "TDR Paludisme",
+        "resultat": "Négatif.",
+        "pertinent": true
+      }
+    ],
+    "auscultationZoneData": {
+      "poumons": "Murmure vésiculaire symétrique, pas de râles.",
+      "coeur": "Tachycardie modérée régulière (116 bpm), sans souffle.",
+      "abdomen": "Bruits hydro-aériques augmentés (hypermotilité), abdomen souple sans défense.",
+      "gorgePeau": "Muqueuses un peu sèches ; pli cutané abdominal s'efface lentement (< 2 s).",
+      "sonAnormal": "normal"
+    },
+    "miniJeuType": "preparation_sro",
+    "questionDecision": "Quel protocole prescrivez-vous selon la PECIME ?",
+    "choix": [
+      {
+        "id": "c4-a",
+        "label": "Lopéramide sirop pour stopper les selles + Ciprofloxacine.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 100,
+        "feedbackSpecifique": "Erreur grave : le lopéramide est formellement contre-indiqué chez le jeune enfant."
+      },
+      {
+        "id": "c4-b",
+        "label": "Plan B : SRO (75 mL/kg = 900 mL sur 4h au centre) + Sulfate de Zinc 20 mg/j × 10–14 jours + alimentation.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Conduite conforme au Plan B OMS : SRO + Zinc réduisent durée, sévérité et récidives.",
+        "conseilsPrise": [
+          "Préparer 1 sachet de SRO dans exactement 1 L d'eau propre.",
+          "Administrer 1 comprimé de Zinc 20 mg/jour pendant 10 à 14 jours."
+        ]
+      },
+      {
+        "id": "c4-c",
+        "label": "Métronidazole seul sans solution de réhydratation orale.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 60,
+        "feedbackSpecifique": "Négliger la SRO expose à une déshydratation sévère ; le métronidazole est inutile ici."
+      }
+    ],
+    "erreursFrequentes": [
+      "Prescrire du lopéramide chez l'enfant.",
+      "Oublier le Sulfate de Zinc ou mal diluer le sachet de SRO."
+    ],
+    "explication": "Devant une déshydratation modérée, le Plan B OMS associe 75 mL/kg de SRO sur 4 heures et du Sulfate de Zinc (20 mg/j pendant 10–14 jours).",
+    "reference": "OMS / UNICEF — PECIME"
+  },
+  {
+    "id": "cas-05",
+    "mode": "consultation",
+    "niveau": "intermediaire",
+    "pathologie": "Fièvre typhoïde",
+    "titre": "Fièvre prolongée en plateau avec TDR négatif",
+    "patient": {
+      "prenom": "Patrick N.",
+      "ageTexte": "29 ans",
+      "sexe": "M",
+      "poidsKg": 68,
+      "avatarType": "homme_adulte",
+      "profilCache": "Boit de l'eau de forage non bouillie et mange des crudités au marché. A déjà pris deux boîtes d'antipaludéens sans effet.",
+      "niveauComprehension": "Épuisé par 8 jours de fièvre, veut comprendre pourquoi l'antipaludéen n'a pas marché.",
+      "humeurInitiale": "inquiet",
+      "constantes": {
+        "temperature": "39,5 °C",
+        "tension": "110/70 mmHg",
+        "pouls": "74 bpm"
+      }
+    },
+    "plainte": "Fièvre continue depuis 8 jours, céphalées frontales, douleurs abdominales et constipation puis selles molles.",
+    "elementsCaches": [
+      {
+        "id": "c5-q1",
+        "question": "Quelle eau buvez-vous et quels traitements avez-vous déjà pris ?",
+        "reponse": "Eau de puits non traitée. A déjà pris des antipaludéens achetés en kiosque sans amélioration.",
+        "indiceCritique": true
+      },
+      {
+        "id": "c5-q2",
+        "question": "Avez-vous une toux ou des brûlures urinaires ?",
+        "reponse": "Non, ni toux ni signe urinaire.",
+        "indiceCritique": false
+      }
+    ],
+    "examensDisponibles": [
+      {
+        "id": "c5-e1",
+        "nom": "TDR Paludisme & Goutte épaisse",
+        "resultat": "Négatif.",
+        "pertinent": true
+      },
+      {
+        "id": "c5-e2",
+        "nom": "Hémoculture / Bilan typhoïde",
+        "resultat": "Dissociation pouls-température (39,5 °C / 74 bpm) ; hémoculture positive à Salmonella enterica Typhi.",
+        "pertinent": true
+      }
+    ],
+    "auscultationZoneData": {
+      "poumons": "Clairs et symétriques.",
+      "coeur": "Pouls relativement lent à 74 bpm malgré 39,5 °C (dissociation pouls-température).",
+      "abdomen": "Sensibilité diffuse de la fosse iliaque droite, gargouillement cæcal, sans contracture.",
+      "gorgePeau": "Langue saburrale au centre, bords propres.",
+      "sonAnormal": "normal"
+    },
+    "miniJeuType": "lavage_mains",
+    "questionDecision": "Quel diagnostic et quelle prise en charge instituez-vous ?",
+    "choix": [
+      {
+        "id": "c5-a",
+        "label": "Paludisme résistant : reprendre une cure d'Artéméther-Luméfantrine.",
+        "estCorrect": false,
+        "graviteErreur": "legere",
+        "perteSecurite": 35,
+        "feedbackSpecifique": "TDR et goutte épaisse négatifs + fièvre en plateau orientent vers une fièvre typhoïde."
+      },
+      {
+        "id": "c5-b",
+        "label": "Fièvre typhoïde : antibiothérapie adaptée au protocole national (Azithromycine ou Ciprofloxacine selon sensibilité) + hydratation + hygiène.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Diagnostic rigoureux : le traitement ciblé prévient les perforations iléales.",
+        "conseilsPrise": [
+          "Prendre l'antibiothérapie jusqu'au bout.",
+          "Bouillir ou chlorer l'eau de boisson et se laver les mains au savon."
+        ]
+      },
+      {
+        "id": "c5-c",
+        "label": "Paracétamol seul sans antibiotique.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 60,
+        "feedbackSpecifique": "Une typhoïde non traitée expose à des hémorragies ou perforations digestives graves."
+      }
+    ],
+    "erreursFrequentes": [
+      "Traiter toute fièvre comme un paludisme malgré un TDR négatif."
+    ],
+    "explication": "Une fièvre > 7 jours avec TDR négatif et dissociation pouls-température impose de rechercher une fièvre typhoïde et de traiter selon les sensibilités locales.",
+    "reference": "OMS — Directives fièvre typhoïde & Guide RDC"
+  },
+  {
+    "id": "cas-06",
+    "mode": "consultation",
+    "niveau": "avance",
+    "pathologie": "Anémie de la grossesse",
+    "titre": "Fatigue intense et pâleur au 2e trimestre",
+    "patient": {
+      "prenom": "Clarisse M.",
+      "ageTexte": "24 ans",
+      "sexe": "F",
+      "poidsKg": 58,
+      "avatarType": "femme_enceinte",
+      "profilCache": "Boit souvent du thé noir juste après les repas et n'a pas encore commencé le fer prénatal. Marche parfois pieds nus au champ.",
+      "niveauComprehension": "Attentive, souhaite protéger son bébé.",
+      "humeurInitiale": "cooperatif",
+      "constantes": {
+        "temperature": "36,9 °C",
+        "tension": "104/66 mmHg",
+        "pouls": "98 bpm"
+      }
+    },
+    "plainte": "Fatigue marquée, essoufflement à la marche et vertiges à 26 semaines de grossesse.",
+    "elementsCaches": [
+      {
+        "id": "c6-q1",
+        "question": "Prenez-vous déjà du fer et quelles sont vos habitudes autour des repas ?",
+        "reponse": "Pas encore de fer. Boit du thé noir juste après les repas.",
+        "indiceCritique": true
+      },
+      {
+        "id": "c6-q2",
+        "question": "Avez-vous eu des saignements ?",
+        "reponse": "Aucun saignement vaginal.",
+        "indiceCritique": false
+      }
+    ],
+    "examensDisponibles": [
+      {
+        "id": "c6-e1",
+        "nom": "Taux d'hémoglobine (Hb)",
+        "resultat": "7,8 g/dL (Anémie modérée de la grossesse).",
+        "pertinent": true
+      },
+      {
+        "id": "c6-e2",
+        "nom": "TDR Paludisme",
+        "resultat": "Négatif.",
+        "pertinent": true
+      }
+    ],
+    "auscultationZoneData": {
+      "poumons": "Clairs sans crépitants.",
+      "coeur": "Souffle systolique fonctionnel modéré d'anémie, rythme régulier à 98 bpm.",
+      "abdomen": "Hauteur utérine concordante (24 cm), bruits du cœur fœtal perçus.",
+      "gorgePeau": "Pâleur nette des conjonctives palpébrales et des paumes des mains.",
+      "sonAnormal": "normal"
+    },
+    "questionDecision": "Quelle prescription et quels conseils adaptez-vous ?",
+    "choix": [
+      {
+        "id": "c6-a",
+        "label": "Fer + Acide folique thérapeutique (120 mg fer + 400 µg acide folique/j) + Mébendazole 500 mg dose unique + conseils sur le thé.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Prise en charge complète : fer thérapeutique, déparasitage après le 1er trimestre et espacement du thé.",
+        "conseilsPrise": [
+          "Prendre le fer loin du thé/café, avec de l'eau ou un agrume.",
+          "Selles noires attendues et sans danger."
+        ]
+      },
+      {
+        "id": "c6-b",
+        "label": "Transfusion sanguine immédiate en urgence.",
+        "estCorrect": false,
+        "graviteErreur": "legere",
+        "perteSecurite": 30,
+        "feedbackSpecifique": "Avec Hb à 7,8 g/dL bien tolérée, le traitement oral est prioritaire."
+      },
+      {
+        "id": "c6-c",
+        "label": "Conseiller uniquement l'alimentation sans supplémentation.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 55,
+        "feedbackSpecifique": "À 7,8 g/dL au 2e trimestre, le fer oral thérapeutique est indispensable."
+      }
+    ],
+    "erreursFrequentes": [
+      "Oublier de déconseiller le thé autour de la prise de fer."
+    ],
+    "explication": "L'OMS recommande 120 mg de fer élément + 400 µg d'acide folique/j et un déparasitage au 2e/3e trimestre en zone d'endémie.",
+    "reference": "OMS — Soins prénatals"
+  },
+  {
+    "id": "cas-07",
+    "mode": "urgence",
+    "niveau": "debutant",
+    "pathologie": "Déshydratation sévère avec choc",
+    "titre": "Urgence pédiatrique : Enfant léthargique (Plan C)",
+    "patient": {
+      "prenom": "Accompagnant de Junior T.",
+      "ageTexte": "3 ans (enfant)",
+      "sexe": "M",
+      "poidsKg": 14,
+      "avatarType": "enfant_seul",
+      "profilCache": "L'enfant est très somnolent et ne parvient plus à avaler l'eau depuis 4 heures.",
+      "niveauComprehension": "Accompagnant paniqué.",
+      "humeurInitiale": "presse",
+      "constantes": {
+        "temperature": "36,7 °C",
+        "pouls": "148 bpm (filant)",
+        "frequenceRespiratoire": "38 /min"
+      }
+    },
+    "plainte": "Diarrhées profuses et vomissements depuis 24h. Amené mou, yeux très enfoncés, pli cutané > 2 s.",
+    "timerSecondes": 90,
+    "elementsCaches": [
+      {
+        "id": "c7-q1",
+        "question": "L'enfant arrive-t-il encore à boire à la tasse ?",
+        "reponse": "Non, il est léthargique et incapable de boire.",
+        "indiceCritique": true
+      }
+    ],
+    "miniJeuType": "injection_urgence",
+    "questionDecision": "Quelle est votre action prioritaire immédiate ?",
+    "choix": [
+      {
+        "id": "c7-a",
+        "label": "Faire boire la SRO à la tasse lentement avant de perfuser.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 100,
+        "feedbackSpecifique": "Danger vital : fausse route et retard de remplissage vasculaire."
+      },
+      {
+        "id": "c7-b",
+        "label": "Voie veineuse / intra-osseuse immédiate + Ringer Lactate 100 mL/kg (30 mL/kg en 30 min puis 70 mL/kg en 2h30).",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Action vitale conforme au Plan C OMS !",
+        "conseilsPrise": [
+          "Réévaluer pouls radial et conscience après 30 min.",
+          "Ajouter SRO dès reprise de conscience puis Zinc 20 mg/j."
+        ]
+      },
+      {
+        "id": "c7-c",
+        "label": "Perfuser du Sérum Glucosé 5% lentement sur 24h.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 80,
+        "feedbackSpecifique": "Le glucosé 5% ne restaure pas la volémie ni les électrolytes."
+      }
+    ],
+    "erreursFrequentes": [
+      "Tenter la voie orale chez un enfant léthargique incapable de boire."
+    ],
+    "explication": "Le Plan C OMS impose un remplissage rapide au Ringer Lactate (100 mL/kg) par voie IV ou intra-osseuse.",
+    "reference": "OMS — Plan C d'urgence"
+  },
+  {
+    "id": "cas-08",
+    "mode": "urgence",
+    "niveau": "intermediaire",
+    "pathologie": "Choc anaphylactique",
+    "titre": "Urgence : Détresse respiratoire post-injection",
+    "patient": {
+      "prenom": "Samuel K.",
+      "ageTexte": "35 ans",
+      "sexe": "M",
+      "poidsKg": 72,
+      "avatarType": "homme_adulte",
+      "profilCache": "Symptômes apparus 5 minutes après une injection intramusculaire d'antibiotique. Voix rauque et malaise.",
+      "niveauComprehension": "En détresse respiratoire, phrases courtes.",
+      "humeurInitiale": "presse",
+      "constantes": {
+        "tension": "75/45 mmHg",
+        "pouls": "132 bpm",
+        "spo2": "89 %"
+      }
+    },
+    "plainte": "Urticaire généralisée, sifflement bronchique et hypotension 5 min après injection.",
+    "timerSecondes": 80,
+    "elementsCaches": [
+      {
+        "id": "c8-q1",
+        "question": "Quand l'injection a-t-elle été faite et quel médicament était-ce ?",
+        "reponse": "Il y a 5 minutes, une injection de pénicilline.",
+        "indiceCritique": true
+      }
+    ],
+    "auscultationZoneData": {
+      "poumons": "Sibilants diffus bilatéraux et stridor laryngé.",
+      "coeur": "Tachycardie à 132 bpm, bruits assourdis.",
+      "abdomen": "Crampes abdominales débutantes.",
+      "gorgePeau": "Œdème des lèvres, plaques urticariennes diffuses sur le thorax.",
+      "sonAnormal": "sibilant"
+    },
+    "miniJeuType": "injection_urgence",
+    "questionDecision": "Quel geste salvateur réalisez-vous EN PREMIER ?",
+    "choix": [
+      {
+        "id": "c8-a",
+        "label": "Hydrocortisone 100 mg IV et Prométhazine IM puis observer.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 100,
+        "feedbackSpecifique": "Erreur fatale : corticoïdes et antihistaminiques agissent trop lentement."
+      },
+      {
+        "id": "c8-b",
+        "label": "Adrénaline 0,5 mg IM immédiate (face antéro-externe de la cuisse) + jambes surélevées + oxygène.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Réflexe vital parfait : l'adrénaline IM est le traitement de 1re ligne.",
+        "conseilsPrise": [
+          "Répéter toutes les 5–15 min si besoin.",
+          "Surveillance 6–24h (réaction biphasique)."
+        ]
+      },
+      {
+        "id": "c8-c",
+        "label": "Adrénaline 1 mg en bolus IV direct non dilué.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 80,
+        "feedbackSpecifique": "Un bolus IV non dilué expose à une arythmie mortelle."
+      }
+    ],
+    "erreursFrequentes": [
+      "Donner un antihistaminique avant l'adrénaline IM."
+    ],
+    "explication": "L'adrénaline 0,5 mg IM dans le muscle vaste latéral de la cuisse est l'unique traitement d'urgence immédiat de l'anaphylaxie.",
+    "reference": "OMS — Prise en charge de l'anaphylaxie"
+  },
+  {
+    "id": "cas-09",
+    "mode": "urgence",
+    "niveau": "avance",
+    "pathologie": "Paludisme grave (neuropaludisme)",
+    "titre": "Urgence : Convulsions fébriles et coma (5 ans)",
+    "patient": {
+      "prenom": "Accompagnant de Chantal B.",
+      "ageTexte": "5 ans (enfant)",
+      "sexe": "F",
+      "poidsKg": 18,
+      "avatarType": "enfant_seul",
+      "profilCache": "L'enfant est inconsciente (Blantyre 2/5), réflexe de déglutition aboli. TDR paludisme positif.",
+      "niveauComprehension": "Famille très inquiète.",
+      "humeurInitiale": "inquiet",
+      "constantes": {
+        "temperature": "40,1 °C",
+        "pouls": "136 bpm",
+        "glycemie": "3,9 mmol/L"
+      }
+    },
+    "plainte": "Deux crises convulsives généralisées et coma fébrile. TDR Paludisme positif.",
+    "timerSecondes": 80,
+    "elementsCaches": [
+      {
+        "id": "c9-q1",
+        "question": "L'enfant peut-elle avaler ou a-t-elle perdu le réflexe de déglutition ?",
+        "reponse": "Elle est inconsciente, impossible de rien lui faire avaler.",
+        "indiceCritique": true
+      }
+    ],
+    "miniJeuType": "injection_urgence",
+    "questionDecision": "Quelle séquence immédiate appliquez-vous ?",
+    "choix": [
+      {
+        "id": "c9-a",
+        "label": "PLS + voies aériennes + Diazépam intrarectal (0,5 mg/kg) + Artésunate IV (3 mg/kg car poids < 20 kg).",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Séquence optimale avec dose pédiatrique actualisée d'Artésunate IV (3 mg/kg < 20 kg).",
+        "conseilsPrise": [
+          "Artésunate IV à H0, H12, H24 puis 1x/j jusqu'au réveil.",
+          "Relais oral ≥ 24h après début parentéral."
+        ]
+      },
+      {
+        "id": "c9-b",
+        "label": "Écraser de l'Artéméther-Luméfantrine et forcer par la bouche.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 100,
+        "feedbackSpecifique": "Contre-indication absolue chez un patient comateux."
+      },
+      {
+        "id": "c9-c",
+        "label": "Paracétamol suppositoire seul et attendre.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 90,
+        "feedbackSpecifique": "Le neuropaludisme est fatal sans Artésunate injectable immédiat."
+      }
+    ],
+    "erreursFrequentes": [
+      "Tenter une voie orale chez un patient inconscient."
+    ],
+    "explication": "L'Artésunate IV (3 mg/kg si < 20 kg) et le contrôle rapide des convulsions sont prioritaires dans le neuropaludisme.",
+    "reference": "OMS & PNLP RDC — Paludisme grave"
+  },
+  {
+    "id": "cas-10",
+    "mode": "calcul",
+    "niveau": "debutant",
+    "pathologie": "Infection respiratoire (pneumonie)",
+    "titre": "Calcul & dosage : Amoxicilline suspension (16 kg)",
+    "patient": {
+      "prenom": "Maman de Moïse N.",
+      "ageTexte": "4 ans (enfant)",
+      "sexe": "M",
+      "poidsKg": 16,
+      "avatarType": "enfant_mere",
+      "profilCache": "L'enfant pèse 16 kg et a une pneumonie non sévère. La maman a une cuillère à soupe à la maison mais préfère qu'on lui montre sur la seringue orale.",
+      "niveauComprehension": "A besoin d'un repère visuel précis en millilitres.",
+      "humeurInitiale": "cooperatif",
+      "constantes": {
+        "temperature": "38,8 °C",
+        "frequenceRespiratoire": "44 /min"
+      }
+    },
+    "plainte": "Toux fébrile et respiration rapide (pneumonie non sévère). Calculer le volume exact d'Amoxicilline par prise.",
+    "elementsCaches": [
+      {
+        "id": "c10-q1",
+        "question": "Quel flacon est disponible et quelle est la posologie ?",
+        "reponse": "Amoxicilline 250 mg / 5 mL ; protocole 80 mg/kg/jour en 2 prises (matin et soir).",
+        "indiceCritique": true
+      }
+    ],
+    "calcul": {
+      "questionCalcul": "Calculez le volume (mL) à administrer PAR PRISE pour 16 kg (80 mg/kg/j en 2 prises, flacon 250 mg / 5 mL).",
+      "unite": "mL / prise",
+      "valeurAttendue": 12.8,
+      "tolerance": 0.3,
+      "formuleAide": "(16 × 80) ÷ 2 = 640 mg/prise → (640 ÷ 250) × 5 = 12,8 mL",
+      "etapesDetaillees": "16 × 80 = 1280 mg/j → ÷ 2 = 640 mg/prise → (640 ÷ 250) × 5 = 12,8 mL par prise."
+    },
+    "officineInteractive": {
+      "etagereIds": ["med-amoxicilline-500", "med-paracetamol-sirop"],
+      "boitesAttenduesIds": ["med-amoxicilline-500"],
+      "boitesPerimeesIds": [],
+      "dosageCurseur": {
+        "produitNom": "Amoxicilline suspension 250 mg / 5 mL",
+        "unite": "mL",
+        "min": 0,
+        "max": 20,
+        "step": 0.2,
+        "cible": 12.8,
+        "tolerance": 0.4,
+        "consigne": "Réglez le curseur de la seringue sur le volume exact par prise (12,8 mL)."
+      },
+      "conseilsACocher": [
+        {
+          "id": "c10-t1",
+          "label": "Bien agiter le flacon reconstitué avant chaque prise",
+          "estCorrect": true
+        },
+        {
+          "id": "c10-t2",
+          "label": "Utiliser une seringue graduée plutôt qu'une cuillère de cuisine",
+          "estCorrect": true
+        }
+      ],
+      "etiquetteAttenduePosologie": "12,8 mL matin et soir × 5 jours"
+    },
+    "questionDecision": "Quelle consigne posologique validez-vous ?",
+    "choix": [
+      {
+        "id": "c10-a",
+        "label": "Administrer 12,8 mL matin et soir pendant 5 jours à la seringue graduée.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Calcul et dosage exacts !",
+        "conseilsPrise": [
+          "Agiter le flacon avant prélèvement.",
+          "Reconsulter à 48h si la respiration reste rapide."
+        ]
+      },
+      {
+        "id": "c10-b",
+        "label": "Administrer 25,6 mL deux fois par jour.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 70,
+        "feedbackSpecifique": "Vous avez oublié de diviser par 2 prises !"
+      },
+      {
+        "id": "c10-c",
+        "label": "Donner 5 mL matin et soir.",
+        "estCorrect": false,
+        "graviteErreur": "legere",
+        "perteSecurite": 35,
+        "feedbackSpecifique": "Fort sous-dosage pour 16 kg."
+      }
+    ],
+    "erreursFrequentes": [
+      "Oublier de diviser la dose journalière par 2 prises."
+    ],
+    "explication": "16 kg × 80 mg = 1280 mg/j → 640 mg/prise → 12,8 mL de suspension 250 mg/5 mL.",
+    "reference": "OMS — PECIME Pneumonie"
+  },
+  {
+    "id": "cas-11",
+    "mode": "calcul",
+    "niveau": "intermediaire",
+    "pathologie": "Réhydratation & perfusion",
+    "titre": "Cadran de perfusion : Régler le débit en gouttes/min",
+    "patient": {
+      "prenom": "Olivier M.",
+      "ageTexte": "38 ans",
+      "sexe": "M",
+      "poidsKg": 64,
+      "avatarType": "homme_adulte",
+      "profilCache": "Doit recevoir 1000 mL de Ringer Lactate sur 4 heures avec un perfuseur adulte à 20 gouttes/mL.",
+      "niveauComprehension": "Patient calme en salle de soins.",
+      "humeurInitiale": "cooperatif",
+      "constantes": {
+        "tension": "98/62 mmHg",
+        "pouls": "104 bpm"
+      }
+    },
+    "plainte": "Perfuser 1000 mL de Ringer Lactate en 4 heures avec un perfuseur standard (20 gouttes/mL).",
+    "elementsCaches": [
+      {
+        "id": "c11-q1",
+        "question": "Quel est le calibrage de la tubulure ?",
+        "reponse": "Perfuseur standard : 20 gouttes = 1 mL.",
+        "indiceCritique": true
+      }
+    ],
+    "calcul": {
+      "questionCalcul": "Réglez le débit en gouttes/minute (arrondi à l'entier) pour 1000 mL en 4 heures (20 gtt/mL).",
+      "unite": "gouttes / min",
+      "valeurAttendue": 83,
+      "tolerance": 2,
+      "formuleAide": "(1000 × 20) ÷ (4 × 60) = 20 000 ÷ 240 = 83,3 gtt/min",
+      "etapesDetaillees": "(1000 × 20) ÷ 240 = 83,3 → 83 gouttes/minute."
+    },
+    "officineInteractive": {
+      "etagereIds": [],
+      "boitesAttenduesIds": [],
+      "boitesPerimeesIds": [],
+      "dosageCurseur": {
+        "produitNom": "Molette du perfuseur Ringer Lactate",
+        "unite": "gouttes/min",
+        "min": 10,
+        "max": 260,
+        "step": 1,
+        "cible": 83,
+        "tolerance": 3,
+        "consigne": "Réglez le cadran du perfuseur sur le débit cible en gouttes/minute."
+      },
+      "conseilsACocher": [
+        {
+          "id": "c11-t1",
+          "label": "Recontrôler le débit 15 min après la pose",
+          "estCorrect": true
+        }
+      ],
+      "etiquetteAttenduePosologie": "83 gouttes/min"
+    },
+    "questionDecision": "Quel réglage appliquez-vous au perfuseur ?",
+    "choix": [
+      {
+        "id": "c11-a",
+        "label": "Régler à 83 gouttes/minute et surveiller le point de ponction.",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Débit parfait : 83 gouttes/min.",
+        "conseilsPrise": [
+          "Vérifier l'absence de gonflement au point de perfusion."
+        ]
+      },
+      {
+        "id": "c11-b",
+        "label": "Régler à 250 gouttes/minute.",
+        "estCorrect": false,
+        "graviteErreur": "grave",
+        "perteSecurite": 60,
+        "feedbackSpecifique": "250 est en mL/heure, pas en gouttes/minute !"
+      },
+      {
+        "id": "c11-c",
+        "label": "Régler à 21 gouttes/minute.",
+        "estCorrect": false,
+        "graviteErreur": "legere",
+        "perteSecurite": 30,
+        "feedbackSpecifique": "Débit beaucoup trop lent."
+      }
+    ],
+    "erreursFrequentes": [
+      "Confondre mL/heure et gouttes/minute."
+    ],
+    "explication": "Débit (gtt/min) = (Volume mL × 20) ÷ (Heures × 60) = 20 000 ÷ 240 = 83,3 gtt/min.",
+    "reference": "OMS — Guide des soins infirmiers"
+  },
+  {
+    "id": "cas-12",
+    "mode": "quiz",
+    "niveau": "intermediaire",
+    "pathologie": "Diabète de type 2",
+    "titre": "Quiz clinique : Pharmacologie de la Metformine",
+    "patient": {
+      "prenom": "Béatrice Z.",
+      "ageTexte": "54 ans",
+      "sexe": "F",
+      "poidsKg": 78,
+      "avatarType": "femme_adulte",
+      "profilCache": "Avalait sa Metformine 850 mg à jeun le matin avant le marché, ce qui lui donnait des nausées.",
+      "niveauComprehension": "Très motivée pour suivre son traitement.",
+      "humeurInitiale": "cooperatif",
+      "constantes": {
+        "tension": "132/82 mmHg",
+        "glycemie": "1,62 g/L à jeun"
+      }
+    },
+    "plainte": "Diabète de type 2 sous Metformine 850 mg matin et soir ; se plaint de nausées le matin.",
+    "elementsCaches": [
+      {
+        "id": "c12-q1",
+        "question": "À quel moment prenez-vous votre comprimé le matin ?",
+        "reponse": "Je le prends à jeun au réveil avant de manger.",
+        "indiceCritique": true
+      }
+    ],
+    "questionDecision": "Quelle affirmation pharmacologique est exacte ?",
+    "choix": [
+      {
+        "id": "c12-a",
+        "label": "Diminue la production hépatique de glucose ; à prendre PENDANT ou EN FIN DE REPAS ; contre-indiquée en insuffisance rénale sévère (acidose lactique).",
+        "estCorrect": true,
+        "perteSecurite": 0,
+        "feedbackSpecifique": "Exact ! La prise au cours du repas réduit nettement les nausées.",
+        "conseilsPrise": [
+          "Prendre pendant ou juste après le repas.",
+          "Contrôler la fonction rénale chaque année."
+        ]
+      },
+      {
+        "id": "c12-b",
+        "label": "Stimule directement l'insuline comme le glibenclamide et se prend à jeun.",
+        "estCorrect": false,
+        "graviteErreur": "legere",
+        "perteSecurite": 35,
+        "feedbackSpecifique": "Confusion avec les sulfamides hypoglycémiants."
+      },
+      {
+        "id": "c12-c",
+        "label": "Arrêter immédiatement dès la moindre nausée légère.",
+        "estCorrect": false,
+        "graviteErreur": "legere",
+        "perteSecurite": 30,
+        "feedbackSpecifique": "Adapter le moment de prise au repas résout généralement les troubles digestifs."
+      }
+    ],
+    "erreursFrequentes": [
+      "Conseiller la metformine à jeun."
+    ],
+    "explication": "La metformine inhibe la néoglucogenèse hépatique, se prend pendant/après le repas et nécessite une surveillance rénale.",
+    "reference": "OMS — Diabète de type 2"
+  }
+]
